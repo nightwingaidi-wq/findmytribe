@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindMyTribe — Как это работает</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #151820;
+    --surface2: #1c2030;
+    --border: #252a3a;
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --text: #e8eaf0;
+    --muted: #7b83a0;
+    --pro: #c084fc;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px 50px;
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #2a1f6e33 0%, transparent 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236c63ff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='1.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: #6c63ff22;
+    border: 1px solid #6c63ff44;
+    color: var(--accent2);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 7vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 480px;
+    margin: 0 auto 30px;
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px #6c63ff40;
+  }
+  .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px #6c63ff60; }
+
+  /* CONTAINER */
+  .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  /* HOW IT WORKS */
+  .section { padding: 48px 0; }
+  .section h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  /* STEPS FLOW */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    position: relative;
+  }
+
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+    flex-shrink: 0;
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent2);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    min-height: 24px;
+    opacity: 0.3;
+  }
+
+  .step:last-child .step-line { display: none; }
+
+  .step-body {
+    padding-bottom: 28px;
+    flex: 1;
+    padding-top: 8px;
+  }
+
+  .step-body h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .step-body p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .step-body .tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f59e0b15;
+    border: 1px solid #f59e0b30;
+    color: var(--gold);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+
+  /* SCHEME */
+  .scheme {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 24px;
+    margin: 8px 0 40px;
+  }
+
+  .scheme-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .scheme-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .scheme-node {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .scheme-node.accent {
+    border-color: var(--accent);
+    background: #6c63ff15;
+    color: var(--accent2);
+  }
+
+  .scheme-node.green {
+    border-color: var(--green);
+    background: #10b98115;
+    color: var(--green);
+  }
+
+  .scheme-arrow {
+    color: var(--muted);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* RATING */
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .level-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .level-card .emoji { font-size: 22px; margin-bottom: 4px; }
+  .level-card .name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .level-card .range { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* PRO */
+  .pro-card {
+    background: linear-gradient(135deg, #1a1040 0%, #0d1a2a 100%);
+    border: 1px solid #6c63ff40;
+    border-radius: 20px;
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .pro-card::before {
+    content: '💎';
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 48px;
+    opacity: 0.15;
+  }
+
+  .pro-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pro);
+    margin-bottom: 6px;
+  }
+
+  .pro-price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .pro-price span { font-size: 14px; color: var(--muted); font-weight: 400; }
+
+  .pro-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .pro-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .pro-features li::before {
+    content: '✦';
+    color: var(--pro);
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  /* RULES */
+  .rules {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px;
+  }
+
+  .rule {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .rule:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .rule-icon {
+    font-size: 18px;
+    width: 32px;
+    flex-shrink: 0;
+    text-align: center;
+    padding-top: 1px;
+  }
+
+  .rule-text { font-size: 14px; color: var(--text); }
+  .rule-text strong { color: #fff; }
+
+  /* BOOST */
+  .boost-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 8px;
+  }
+
+  .boost-icon { font-size: 32px; flex-shrink: 0; }
+  .boost-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .boost-card p { font-size: 14px; color: var(--muted); }
+
+  /* REFERRAL */
+  .ref-card {
+    background: linear-gradient(135deg, #0a2010 0%, #0d1a0d 100%);
+    border: 1px solid #10b98130;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+  .ref-card h3 { font-size: 16px; font-weight: 600; color: var(--green); margin-bottom: 8px; }
+  .ref-card p { font-size: 14px; color: var(--muted); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  footer a { color: var(--accent2); text-decoration: none; }
+
+  @media (max-width: 480px) {
+    .scheme-flow { flex-direction: column; align-items: stretch; }
+    .scheme-arrow { transform: rotate(90deg); align-self: center; }
+    .levels { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Инструкция и правила</div>
+  <h1>FindMyTribe</h1>
+  <p>Платформа взаимных подписок для блогеров и создателей контента</p>
+  <a href="https://t.me/FindMyTribe_Bot" class="hero-btn">
+    🚀 Открыть бота
+  </a>
+</div>
+
+<div class="container">
+
+  <!-- КАК РАБОТАЕТ -->
+  <div class="section">
+    <div class="section-label">Начало работы</div>
+    <h2>Как это работает</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Создай анкету</h3>
+          <p>Выбери платформу (Instagram, TikTok, Telegram), нишу и добавь ссылку на свой аккаунт. Заполни информацию о себе — это помогает найти близких по теме людей.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Найди людей</h3>
+          <p>Нажми «🔍 Найти людей» — бот покажет анкеты из твоей ниши. Листай и выбирай тех, кто тебя заинтересовал.</p>
+          <span class="tip">⚡ Бесплатно: 10 анкет в день</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Подпишись в соцсети</h3>
+          <p>Перейди по ссылке в анкете и подпишись на человека там. Это обязательно — без реальной подписки заявка не засчитается.</p>
+          <span class="tip">⚠️ Подписка в соцсети обязательна</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Нажми «Подписался взаимно»</h3>
+          <p>Вернись в бота и нажми кнопку подтверждения. Человек получит уведомление и ссылку на твой профиль.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Жди ответной подписки</h3>
+          <p>У человека есть 48 часов, чтобы подписаться в ответ. Если подписался — оба получают <strong>+5⭐ к рейтингу</strong>.</p>
+          <span class="tip">⏰ 48 часов на ответ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- СХЕМА -->
+    <div class="scheme">
+      <div class="scheme-title">Схема взаимной подписки</div>
+      <div class="scheme-flow">
+        <div class="scheme-node accent">Ты находишь<br>анкету</div>
+        <div class="scheme-arrow">→</div>
+        <div class="scheme-node">Подписываешься<br>в соцсети</div>
+        <div class="scheme-arrow">→</div>
+        <div class="scheme-node accent">Нажимаешь<br>«Подписался»</div>
+        <div class="scheme-arrow">→</div>
+        <div class="scheme-node">Человек<br>получает уведомление</div>
+        <div class="scheme-arrow">→</div>
+        <div class="scheme-node green">Взаимно!<br>+5⭐ обоим</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- РЕЙТИНГ -->
+  <div class="section">
+    <div class="section-label">Система уровней</div>
+    <h2>Рейтинг и уровни</h2>
+    <p style="color: var(--muted); margin-bottom: 20px;">За каждую взаимную подписку оба участника получают +5⭐. Рейтинг влияет на позицию в поиске — чем выше, тем чаще тебя видят.</p>
+
+    <div class="levels">
+      <div class="level-card">
+        <div class="emoji">🌱</div>
+        <div class="name">Новичок</div>
+        <div class="range">0–49 ⭐</div>
+      </div>
+      <div class="level-card">
+        <div class="emoji">🔥</div>
+        <div class="name">Активный</div>
+        <div class="range">50–149 ⭐</div>
+      </div>
+      <div class="level-card">
+        <div class="emoji">⭐</div>
+        <div class="name">Опытный</div>
+        <div class="range">150–299 ⭐</div>
+      </div>
+      <div class="level-card">
+        <div class="emoji">🏆</div>
+        <div class="name">Профи</div>
+        <div class="range">300–499 ⭐</div>
+      </div>
+      <div class="level-card">
+        <div class="emoji">💫</div>
+        <div class="name">Эксперт</div>
+        <div class="range">500–999 ⭐</div>
+      </div>
+      <div class="level-card">
+        <div class="emoji">👑</div>
+        <div class="name">Легенда</div>
+        <div class="range">1000+ ⭐</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ПОДНЯТЬ -->
+  <div class="section">
+    <div class="section-label">Продвижение</div>
+    <h2>Кнопка «🚀 Поднять»</h2>
+    <div class="boost-card">
+      <div class="boost-icon">🚀</div>
+      <div>
+        <h3>Подняться в топе поиска</h3>
+        <p>Раз в 6 часов ты можешь бесплатно поднять свою анкету в результатах поиска. Это увеличивает шанс, что тебя заметят первым.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PRO -->
+  <div class="section">
+    <div class="section-label">Подписка</div>
+    <h2>PRO аккаунт</h2>
+    <div class="pro-card">
+      <h3>FindMyTribe PRO</h3>
+      <div class="pro-price">199₽ <span>/ месяц</span></div>
+      <ul class="pro-features">
+        <li>Безлимитный просмотр анкет (вместо 10 в день)</li>
+        <li>Безлимитные подписки (вместо 10 в день)</li>
+        <li>Значок 💎 в анкете — выделяешься в поиске</li>
+        <li>Приоритет в выдаче поиска (×1.3 к рейтингу)</li>
+        <li>Статистика просмотров профиля</li>
+        <li>Приоритетная поддержка</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- РЕФЕРАЛЬНАЯ СИСТЕМА -->
+  <div class="section">
+    <div class="section-label">Приглашения</div>
+    <h2>Реферальная программа</h2>
+    <div class="ref-card">
+      <h3>🎁 Пригласи друга — получи PRO</h3>
+      <p>Поделись своей реферальной ссылкой. Когда друг зарегистрируется — вы оба получите <strong>+1 день PRO</strong> в подарок. Ссылку можно найти в кнопке «🎁 Пригласить».</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ПРАВИЛА -->
+  <div class="section">
+    <div class="section-label">Важно знать</div>
+    <h2>Правила платформы</h2>
+    <div class="rules">
+      <div class="rule">
+        <div class="rule-icon">✅</div>
+        <div class="rule-text"><strong>Реально подписывайся.</strong> Нажимать «Подписался взаимно» можно только после реальной подписки в соцсети. Мошенничество ведёт к блокировке.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">⏰</div>
+        <div class="rule-text"><strong>48 часов на ответ.</strong> После уведомления у тебя есть 48 часов, чтобы подписаться в ответ. Если не успеешь — заявка автоматически отменится.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">🚫</div>
+        <div class="rule-text"><strong>Запрещено накручивать.</strong> Использование ботов, накрутка рейтинга и фейковые подписки запрещены. Аккаунт будет заблокирован.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">📋</div>
+        <div class="rule-text"><strong>Заполняй профиль честно.</strong> Указывай реальную нишу и ссылку на свой аккаунт — это помогает найти действительно близких по интересам людей.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">⚡</div>
+        <div class="rule-text"><strong>Лимиты бесплатного аккаунта:</strong> 10 просмотров анкет в день, 10 подписок в день. Снять лимиты можно с PRO.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">⚠️</div>
+        <div class="rule-text"><strong>Если второй не ответил за 48 часов.</strong> Бот не управляет соцсетями — если человек не подписался в ответ, ты останешься его подписчиком там, но рейтинг не начислится. В этом случае ты вправе отписаться от него в соцсети самостоятельно. Выбирай тех, у кого хороший рейтинг — они активнее отвечают взаимностью.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">🛡️</div>
+        <div class="rule-text"><strong>Уважай других пользователей.</strong> Спам, оскорбления и нарушения правил площадки не допускаются.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>FindMyTribe — платформа для взаимных подписок</p>
+  <p style="margin-top: 8px;"><a href="https://t.me/FindMyTribe_Bot">@FindMyTribe_Bot</a></p>
+</footer>
+
+</body>
+</html>
